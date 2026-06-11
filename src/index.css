@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'VT323', 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1108;
+}
+
+@layer components {
+  .pixel-btn {
+    @apply relative px-6 py-3 font-pixel text-xs uppercase tracking-wider
+           bg-mine-brown-600 text-mine-gold-400
+           border-4 border-mine-brown-900
+           shadow-pixel
+           transition-all duration-75
+           active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+  .pixel-btn:hover {
+    background-color: #8B7355;
+    color: #e5c142;
+  }
+
+  .pixel-btn-primary {
+    @apply pixel-btn bg-mine-gold-600 text-mine-brown-900
+           border-mine-brown-800
+           hover:bg-mine-gold-500;
+  }
+
+  .pixel-btn-danger {
+    @apply pixel-btn bg-mine-danger text-white;
+  }
+
+  .pixel-panel {
+    @apply relative bg-mine-brown-800 border-4 border-mine-brown-950
+           shadow-pixel p-6;
+  }
+
+  .pixel-panel::before {
+    content: '';
+    @apply absolute inset-0 border-2 border-mine-brown-600 pointer-events-none;
+    margin: 4px;
+  }
+
+  .pixel-card {
+    @apply bg-mine-brown-700 border-4 border-mine-brown-900
+           shadow-pixel-sm p-4 transition-all duration-150
+           hover:border-mine-gold-500 hover:-translate-y-1;
+  }
+
+  .pixel-input {
+    @apply w-full bg-mine-brown-900 text-mine-gold-400
+           border-4 border-mine-brown-950
+           px-4 py-2 font-pixel text-xs
+           focus:border-mine-gold-500 focus:outline-none;
+  }
+
+  .pixel-badge {
+    @apply inline-flex items-center justify-center
+           w-16 h-16 border-4 shadow-pixel-sm;
+  }
+
+  .pixel-divider {
+    @apply h-1 bg-mine-brown-600 my-4 border-t-2 border-mine-brown-900
+           border-b-2 border-mine-brown-500;
+  }
+
+  .scanline-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.08) 0px,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 100;
+  }
+
+  .crt-vignette {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+    z-index: 99;
+  }
+
+  .pixel-text-shadow {
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+  }
+
+  .gold-text {
+    @apply text-mine-gold-400 pixel-text-shadow;
+  }
+
+  .title-pixel {
+    font-family: 'Press Start 2P', monospace;
+    @apply text-mine-gold-400 pixel-text-shadow;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2a1c0d;
+  border: 2px solid #3D2914;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B7355;
+  border: 2px solid #3D2914;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a07b47;
+}
